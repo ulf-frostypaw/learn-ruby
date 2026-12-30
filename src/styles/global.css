@@ -1,0 +1,195 @@
+/* MiniCSS v1.1 - Ultra-lightweight classless CSS (~1.6KB gzipped) */
+
+:root {
+  color-scheme: light dark;
+  --bg: #fff;
+  --fg: #1a1a1a;
+  --muted: #666;
+  --accent: #2563eb;
+  --border: #ddd;
+  --code-bg: #f4f4f4;
+  --mark-bg: #fef08a;
+  --mark-fg: #1a1a1a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121212;
+    --fg: #e5e5e5;
+    --muted: #a0a0a0;
+    --accent: #60a5fa;
+    --border: #333;
+    --code-bg: #1e1e1e;
+    --mark-bg: #854d0e;
+    --mark-fg: #fef9c3;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0;
+  font: 1rem/1.6 system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* ---------- Tipografía ---------- */
+h1, h2, h3, h4, h5, h6 { line-height: 1.2; margin: 1.5em 0 .5em; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.6rem; }
+h3 { font-size: 1.3rem; }
+h4 { font-size: 1.1rem; }
+
+p, ul, ol, blockquote, pre, table, figure, dl { margin: 0 0 1em; }
+
+a { color: var(--accent); text-underline-offset: 2px; }
+a:hover { text-decoration: none; }
+
+mark {
+  background: var(--mark-bg);
+  color: var(--mark-fg);
+  padding: 0 .2em;
+  border-radius: 2px;
+}
+
+kbd {
+  font-family: ui-monospace, monospace;
+  font-size: .85em;
+  padding: .15em .4em;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--code-bg);
+}
+
+abbr[title] {
+  text-decoration: underline dotted;
+  cursor: help;
+}
+
+small { font-size: .85em; color: var(--muted); }
+
+/* ---------- Media ---------- */
+img, video { max-width: 100%; height: auto; display: block; }
+
+figure { margin-inline: 0; }
+figcaption {
+  color: var(--muted);
+  font-size: .9em;
+  margin-top: .5em;
+}
+
+/* ---------- Código ---------- */
+code, pre {
+  font-family: ui-monospace, monospace;
+  font-size: .9em;
+  background: var(--code-bg);
+  border-radius: 4px;
+}
+code { padding: .15em .35em; }
+pre { padding: 1em; overflow-x: auto; }
+pre code { padding: 0; background: none; }
+
+/* ---------- Citas ---------- */
+blockquote {
+  margin-left: 0;
+  padding-left: 1em;
+  border-left: 3px solid var(--border);
+  color: var(--muted);
+}
+
+/* ---------- Separador ---------- */
+hr { border: 0; border-top: 1px solid var(--border); margin: 2em 0; }
+
+/* ---------- Tablas ---------- */
+table { border-collapse: collapse; width: 100%; }
+th, td { padding: .5em; border-bottom: 1px solid var(--border); text-align: left; }
+
+/* ---------- Listas de definición ---------- */
+dt { font-weight: 600; margin-top: .5em; }
+dd { margin: 0 0 .5em 1.25em; color: var(--muted); }
+
+/* ---------- Detalles ---------- */
+details { margin: 0 0 1em; }
+summary { cursor: pointer; font-weight: 500; }
+
+/* ---------- Formularios ---------- */
+button, input, select, textarea {
+  font: inherit;
+  padding: .5em .75em;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+}
+button {
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+  cursor: pointer;
+}
+button:hover { opacity: .9; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+
+input:focus, select:focus, textarea:focus, button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+input[type="checkbox"], input[type="radio"] {
+  padding: 0;
+  accent-color: var(--accent);
+  width: 1.1em;
+  height: 1.1em;
+  vertical-align: middle;
+}
+
+label { display: block; margin-bottom: .25em; font-weight: 500; }
+label:has(input[type="checkbox"], input[type="radio"]) {
+  display: flex;
+  align-items: center;
+  gap: .5em;
+  font-weight: 400;
+}
+
+fieldset {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: .75em 1em;
+  margin: 0 0 1em;
+}
+legend { padding: 0 .25em; font-weight: 500; }
+
+/* ---------- Progreso / Medidor ---------- */
+progress, meter {
+  width: 100%;
+  height: 1em;
+  accent-color: var(--accent);
+}
+
+/* ---------- Dialog ---------- */
+dialog {
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.25em;
+  max-width: min(90vw, 32rem);
+  max-height: 85vh;
+  overflow: auto;
+  box-shadow: 0 10px 30px rgb(0 0 0 / .2);
+}
+dialog::backdrop {
+  background: rgb(0 0 0 / .5);
+}
+dialog:target { display: block; } /* opcional: apertura vía :target */
+
+/* ---------- Responsive ---------- */
+@media (max-width: 600px) {
+  body { font-size: .95rem; }
+  h1 { font-size: 1.6rem; }
+  h2 { font-size: 1.3rem; }
+  h3 { font-size: 1.1rem; }
+}

@@ -1,0 +1,45 @@
+---
+title: "Introduction: Shut Up and Shell"
+source: "http://learnrubythehardway.org/book/appendix-a-cli/introduction.html"
+order: 59
+---
+
+# Introduction: Shut Up and Shell
+
+This appendix is a crash course in using the command line to make your computer perform tasks. As a crash course, it's not as detailed or extensive as my other books. It is simply designed to get you barely capable enough to start using your computer like a real programmer does. When you're done with this appendix, you will be able to give most of the basic commands that every shell user touches every day. You'll understand the basics of directories and a few other concepts.
+
+The only piece of advice I am going to give you is this:
+
+> Shut up and type all of this in.
+
+Sorry to be mean, but that's what you have to do. If you have an irrational fear of the command line, the only way to conquer an irrational fear is to just shut up and fight through it.
+
+You are not going to destroy your computer. You are not going to be thrown into some jail at the bottom of Microsoft's Redmond campus. Your friends won't laugh at you for being a nerd. Simply ignore any stupid weird reasons you have for fearing the command line.
+
+Why? Because if you want to learn to code, then you must learn this. Programming languages are advanced ways to control your computer with language. The command line is the baby little brother of programming languages. Learning the command line teaches you to control the computer using language. Once you get past that, you can then move on to writing code and feeling like you actually own the hunk of metal you just bought.
+
+## How to Use This Appendix
+
+The best way to use this appendix is to do the following:
+
+- Get yourself a small paper notebook and a pen.
+- Start at the beginning of the appendix and do each exercise exactly as you're told.
+- When you read something that doesn't make sense or that you don't understand, *write it down in your notebook*. Leave a little space so you can write an answer.
+- After you finish an exercise, go back through your notebook and review the questions you have. Try to answer them by searching online and asking friends who might know the answer. Email me at [help@learncodethehardway.org](mailto:help@learncodethehardway.org) and I'll help you too.
+
+Just keep going through this process of doing an exercise, writing down questions you have, then going back through and answering the questions you can. By the time you're done, you'll actually know a lot more than you think about using the command line.
+
+## You Will Be Memorizing Things
+
+I'm warning you ahead of time that I'm going to make you memorize things right away. This is the quickest way to get you capable at something, but for some people memorization is painful. Just fight through it and do it anyway. Memorization is an important skill in learning things, so you should get over your fear of it.
+
+Here's how you memorize things:
+
+- Tell yourself you *will* do it. Don't try to find tricks or easy ways out of it, just sit down and do it.
+- Write what you want to memorize on some index cards. Put one half of what you need to learn on one side, then another half on the other side.
+- Every day for about 15-30 minutes, drill yourself on the index cards, trying to recall each one. Put any cards you don't get right into a different pile, just drill those cards until you get bored, then try the whole deck and see if you improve.
+- Before you go to bed, drill just the cards you got wrong for about 5 minutes, then go to sleep.
+
+There are other techniques, like you can write what you need to learn on a sheet of paper, laminate it, then stick it to the wall of your shower. While you're bathing, drill the knowledge without looking, and when you get stuck glance at it to refresh your memory.
+
+If you do this every day, you should be able to memorize most things I tell you to memorize in about a week to a month. Once you do, nearly everything else becomes easier and intuitive, which is the purpose of memorization. It's not to teach you abstract concepts but rather to ingrain the basics so that they are intuitive and you don't have to think about them. Once you've memorized these basics they stop being speed bumps preventing you from learning more advanced abstract concepts.

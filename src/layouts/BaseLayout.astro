@@ -1,0 +1,51 @@
+---
+import '../styles/global.css';
+import '../styles/site.css';
+
+interface Props {
+	title: string;
+	description?: string;
+}
+
+const {
+	title,
+	description = 'Learn Ruby the Hard Way: ejercicios, capítulos y apéndices para aprender Ruby.',
+} = Astro.props;
+const pageTitle = title === 'Learn Ruby the Hard Way' ? title : `${title} · Learn Ruby the Hard Way`;
+const githubUrl = 'https://github.com/ulf-frostypaw/learn-ruby';
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="description" content={description} />
+		<meta name="generator" content={Astro.generator} />
+		<title>{pageTitle}</title>
+	</head>
+	<body>
+		<header class="site-header">
+			<a class="site-brand" href="/">Learn Ruby the Hard Way</a>
+			<nav class="site-nav" aria-label="Navegación principal">
+				<a href={githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
+			</nav>
+		</header>
+
+		<div class="site-content">
+			<main>
+				<slot />
+			</main>
+
+			<footer class="site-footer">
+				<p>
+					<small>
+						Basado en <em>Learn Ruby the Hard Way, 3rd Edition</em> de Zed A. Shaw.
+					</small>
+				</p>
+			</footer>
+		</div>
+	</body>
+</html>

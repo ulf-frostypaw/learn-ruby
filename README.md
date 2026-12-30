@@ -1,43 +1,39 @@
-# Astro Starter Kit: Minimal
+# Learn Ruby the Hard Way (traducción al español)
 
-```sh
-bun create astro@latest -- --template minimal
-```
+Traducción al español de [Learn Ruby the Hard Way](http://learnrubythehardway.org/book/) (*Learn Ruby the Hard Way, 3rd Edition* de Zed A. Shaw), creada por **Ulf FrostyPaw** como guía personal para aprender más sobre Ruby. Cualquiera puede modificar o replicar este repositorio dando atribución a los respectivos autores de las obras.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Tecnologías
 
-## 🚀 Project Structure
+- [Astro](https://astro.build) para la generación del sitio estático.
+- Markdown como formato de los capítulos.
+- [Bun](https://bun.sh) como gestor de paquetes.
 
-Inside of your Astro project, you'll see the following folders and files:
+## Comandos
+
+| Comando | Acción |
+| --- | --- |
+| `bun install` | Instala las dependencias |
+| `bun dev` | Inicia el servidor de desarrollo en `http://localhost:4321` |
+| `bun build` | Genera el sitio de producción en `dist/` |
+| `bun preview` | Previsualiza el sitio generado |
+
+## Estructura
 
 ```text
 /
-├── public/
+├── public/           # Recursos estáticos e imágenes
 ├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+│   ├── content/book/ # Capítulos en Markdown (colección `book`)
+│   ├── layouts/      # Plantilla base
+│   ├── lib/          # Orden y navegación del libro
+│   ├── pages/        # Índice y páginas de capítulos
+│   └── styles/       # Estilos globales
+└── astro.config.mjs  # Configuración de Astro
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Créditos
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+- Contenido original: [Learn Ruby the Hard Way](http://learnrubythehardway.org/book/) © Zed A. Shaw.
+- Traducción al español: Ulf FrostyPaw.
 
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `bun install`             | Installs dependencies                            |
-| `bun dev`             | Starts local dev server at `localhost:4321`      |
-| `bun build`           | Build your production site to `./dist/`          |
-| `bun preview`         | Preview your build locally, before deploying     |
-| `bun astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `bun astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Esta es una traducción no oficial con fines educativos. Puedes modificar o replicar este repositorio siempre que des atribución a sus respectivos autores.

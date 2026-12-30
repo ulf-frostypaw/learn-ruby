@@ -1,16 +1,36 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getBookEntries, getBookPath } from '../lib/book';
+
+const entries = await getBookEntries();
+const firstEntry = entries[0];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+	title="Learn Ruby the Hard Way"
+	description="Aprende Ruby con ejercicios prácticos. Índice completo de capítulos y apéndices de Learn Ruby the Hard Way, 3rd Edition."
+>
+	<header>
+		<h1>Learn Ruby the Hard Way</h1>
+		<p>
+			Aprende Ruby resolviendo ejercicios prácticos, paso a paso. Tercera edición de
+			<em>Learn Ruby the Hard Way</em> de Zed A. Shaw.
+		</p>
+		{firstEntry && (
+			<p>
+				<a href={getBookPath(firstEntry)}>Empezar por el prefacio →</a>
+			</p>
+		)}
+	</header>
+
+	<section aria-labelledby="indice">
+		<h2 id="indice">Contenido</h2>
+		<ol class="book-list">
+			{entries.map((entry) => (
+				<li>
+					<a href={getBookPath(entry)}>{entry.data.title}</a>
+				</li>
+			))}
+		</ol>
+	</section>
+</BaseLayout>

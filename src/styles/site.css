@@ -1,0 +1,72 @@
+/* Small layout helpers on top of nano.css */
+
+.site-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	width: 100%;
+	padding: 0.85rem 1rem;
+	border-bottom: 1px solid var(--border);
+}
+
+.site-brand {
+	color: var(--fg);
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.site-nav {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+}
+
+.site-nav a {
+	text-decoration: none;
+}
+
+.site-content {
+	max-width: 65ch;
+	margin: 0 auto;
+	padding: 2.5rem 1rem 1rem;
+}
+
+@media (max-width: 600px) {
+	.site-content {
+		padding: 1.5rem 0.75rem 0.75rem;
+	}
+}
+
+.site-footer {
+	margin-top: 3rem;
+	padding-top: 1rem;
+	border-top: 1px solid var(--border);
+}
+
+.book-list {
+	list-style: disc;
+}
+
+.book-list li {
+	margin-bottom: 0.35rem;
+}
+
+.chapter-nav {
+	display: flex;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-top: 3rem;
+	padding-top: 1rem;
+	border-top: 1px solid var(--border);
+}
+
+.chapter-nav a {
+	max-width: 48%;
+	text-decoration: none;
+}
+
+.chapter-nav .next {
+	margin-left: auto;
+	text-align: right;
+}

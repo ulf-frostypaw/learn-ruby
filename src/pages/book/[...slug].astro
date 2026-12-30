@@ -1,0 +1,53 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+	getBookEntries,
+	getBookPath,
+	getChapterNeighbors,
+	type BookEntry,
+} from '../../lib/book';
+
+export async function getStaticPaths() {
+	const entries = await getBookEntries();
+	return entries.map((entry) => ({
+		params: { slug: entry.id },
+		props: { entry },
+	}));
+}
+
+interface Props {
+	entry: BookEntry;
+}
+
+const { entry } = Astro.props;
+const entries = await getBookEntries();
+const { previous, next } = getChapterNeighbors(entry, entries);
+const { Content } = await render(entry);
+---
+
+<BaseLayout
+	title={entry.data.title}
+	description={`${entry.data.title} · Learn Ruby the Hard Way, 3rd Edition.`}
+>
+	<nav aria-label="Migas de pan">
+		<a href="/">← Volver al índice</a>
+	</nav>
+
+	<article>
+		<Content />
+	</article>
+
+	<nav class="chapter-nav" aria-label="Navegación entre capítulos">
+		{previous ? (
+			<a href={getBookPath(previous)}>← {previous.data.title}</a>
+		) : (
+			<span></span>
+		)}
+		{next ? (
+			<a class="next" href={getBookPath(next)}>{next.data.title} →</a>
+		) : (
+			<span></span>
+		)}
+	</nav>
+</BaseLayout>
